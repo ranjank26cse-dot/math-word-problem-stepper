@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1eee7;
+  --border-subtle: #e5e0d5;
+  --border-strong: #d4cdc0;
+  --text-primary: #1c232b;
+  --text-secondary: #525f6b;
+  --text-muted: #6c7782;
+  --accent: #1f5e63;
+  --accent-hover: #17494d;
+  --accent-soft: #e7f2f2;
+  --accent-text: #15494d;
+  --hint-bg: #fef8e9;
+  --hint-border: #eed7a3;
+  --hint-text: #85520d;
+  --success-bg: #ebf7f0;
+  --success-border: #b8e0c9;
+  --success-text: #1b6345;
+  --danger-bg: #fdf1ef;
+  --danger-border: #ecc0b9;
+  --danger-text: #9c2f23;
+}
+
+.dark {
+  --bg-page: #111519;
+  --bg-surface: #181d24;
+  --bg-muted: #202730;
+  --border-subtle: #2b333f;
+  --border-strong: #3b4656;
+  --text-primary: #eef2f6;
+  --text-secondary: #a4b0bc;
+  --text-muted: #82909e;
+  --accent: #52b2b8;
+  --accent-hover: #67c2c8;
+  --accent-soft: #162a2c;
+  --accent-text: #8ad8dd;
+  --hint-bg: #262013;
+  --hint-border: #594622;
+  --hint-text: #ecc06d;
+  --success-bg: #13281e;
+  --success-border: #24523b;
+  --success-text: #72d2a0;
+  --danger-bg: #2c1715;
+  --danger-border: #632f29;
+  --danger-text: #f0958b;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Subtle paper grain background texture */
+.paper-grid {
+  background-image: radial-gradient(var(--border-subtle) 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+}
+
+@keyframes stepReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-step-reveal {
+  animation: stepReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* KaTeX overflow friendliness on small screens */
+.katex-display {
+  margin: 0.25em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex {
+  font-size: 0.95em;
+}
+
+@media (min-width: 640px) {
+  .katex {
+    font-size: 1.08em;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-step-reveal {
+    animation: none;
+  }
+}
